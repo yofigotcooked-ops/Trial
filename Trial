@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;700&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #16130b; /* surface */
+            color: #eae1d4; /* on-background */
+            -webkit-font-smoothing: antialiased;
+        }
+        .fine-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#38342b",
+                        "surface": "#16130b",
+                        "on-background": "#eae1d4",
+                        "primary-fixed-dim": "#e9c349",
+                        "tertiary-container": "#97b0ff",
+                        "on-secondary-container": "#b8b9b5",
+                        "on-secondary-fixed-variant": "#454745",
+                        "surface-container-low": "#1f1b13",
+                        "surface-container": "#231f17",
+                        "on-surface": "#eae1d4",
+                        "on-tertiary-fixed-variant": "#27438a",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#eae1d4",
+                        "on-primary-fixed-variant": "#574500",
+                        "surface-container-high": "#2d2a21",
+                        "tertiary": "#bfcdff",
+                        "surface-tint": "#e9c349",
+                        "inverse-primary": "#735c00",
+                        "error-container": "#93000a",
+                        "surface-bright": "#3d392f",
+                        "secondary-container": "#484947",
+                        "secondary-fixed-dim": "#c6c7c3",
+                        "surface-container-lowest": "#110e07",
+                        "secondary": "#c6c7c3",
+                        "on-primary": "#3c2f00",
+                        "outline-variant": "#4d4635",
+                        "primary-fixed": "#ffe088",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#00174b",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#082b72",
+                        "primary-container": "#d4af37",
+                        "background": "#16130b",
+                        "primary": "#f2ca50",
+                        "inverse-on-surface": "#343027",
+                        "secondary-fixed": "#e2e3df",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-secondary": "#2f312e",
+                        "outline": "#99907c",
+                        "on-secondary-fixed": "#1a1c1a",
+                        "surface-dim": "#16130b",
+                        "surface-variant": "#38342b",
+                        "on-surface-variant": "#d0c5af",
+                        "on-tertiary-container": "#254188",
+                        "on-primary-container": "#554300",
+                        "on-primary-fixed": "#241a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "32px",
+                        "margin-edge": "64px",
+                        "section-gap": "128px",
+                        "container-max": "1440px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Noto Serif"],
+                        "body-md": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "display-xl": ["Noto Serif"],
+                        "display-lg": ["Noto Serif"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                        "display-xl": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                        "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "300"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-background selection:bg-primary/30">
+<div class="fixed inset-0 fine-grain z-[100]"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-2xl border-b border-amber-200/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex justify-between items-center px-16 py-8">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-serif tracking-[0.25em] text-amber-200">QUIETSY JEWELS</span>
+<nav class="hidden md:flex gap-8 items-center font-serif tracking-[0.15em] uppercase text-xs">
+<a class="text-amber-200 border-b border-amber-200/40 pb-1 hover:text-white transition-colors duration-500" href="#">Collections</a>
+<a class="text-stone-400 hover:text-white transition-colors duration-500" href="#">High Jewelry</a>
+<a class="text-stone-400 hover:text-white transition-colors duration-500" href="#">Maison</a>
+<a class="text-stone-400 hover:text-white transition-colors duration-500" href="#">Bespoke</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-stone-400 hover:text-white transition-colors">person</button>
+<button class="material-symbols-outlined text-stone-400 hover:text-white transition-colors">shopping_bag</button>
+</div>
+</header>
+<main class="relative pt-[120px]">
+<!-- Product Grid Split View -->
+<div class="flex flex-col lg:flex-row min-h-screen">
+<!-- Left: Immersive Image Gallery -->
+<section class="lg:w-3/5 h-[614px] lg:h-[calc(100vh-120px)] overflow-y-auto no-scrollbar scroll-smooth">
+<div class="flex flex-col gap-unit">
+<div class="relative w-full h-[1024px]">
+<img class="w-full h-full object-cover" data-alt="A high-resolution close-up of a bespoke diamond necklace resting on a dark velvet plinth. The lighting is cinematic and focused, highlighting the intricate facets of the stones and the champagne gold setting. The background is a deep charcoal obsidian with a subtle film grain texture. The overall aesthetic is one of quiet luxury and prestige." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByIRXpmZgH05NcnFxQZJQ7V04wZopwBTRvvHv6SA6hG7dJ9DFBKoO7hoC2w4xhXfdFP-fm1BQuQJsSo8WxFGjreYcJzFi-jpTqC9lMXxvWpOe8PPej4mjvuREgjV-8xT73TQakAKGPKrBo_ro9sAYC6-J-SXk5ZFiLZX4q41eZModiP5wYTnOiXa32b-8W5nEk0vggwLkEy6eZ6QHvFkydqhUxXNqMAB5wKKYWhJHQNFMSln-zc2b3cIWpFv05Ar8E9uhRIJPRjOTS"/>
+</div>
+<div class="relative w-full h-[1024px]">
+<img class="w-full h-full object-cover" data-alt="A detailed macro shot of a gold ring with a single, massive pear-cut emerald. The piece is captured under soft, moody lighting that accentuates the rich green of the gem and the warm champagne gold of the band. The environment is minimalist and dark, emphasizing the jewelry as the primary light source in a black box theater setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ-z_Bvr7C1vd1-ng5S1tvFmOZ6U3GmfwbHKNAL10QDJXILpeFlq__0NVPFZt5Z45hiGsgY6nE0RjmK10_cG6rNdgfE72YdEG2a_8sCqJbhVJrKdZn169IOoDsFN4rTkDZUBo5b2bFj_8WEZ6p3xr3dNQ2cWjWGWpGSZFnvPwBQY2gMhCk54eIORWPTrZgfZVmmFLjRbnkzmO109_sJH37hHSvVN9SzsfNfF27YXuH5Kp2omego9Z4ztWKtfOMeCBJcD8LV3fyMpv0"/>
+</div>
+<div class="relative w-full h-[1024px]">
+<img class="w-full h-full object-cover" data-alt="A lifestyle shot of an elegant woman wearing high-jewelry earrings, partially obscured by a glass partition that creates sophisticated reflections and blur. The color palette is composed of champagne gold, ivory, and deep blacks. The mood is exclusive and timeless, mirroring a high-end boutique experience with cinematic depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ2YNDeMBU6ykau8Q7rrMTchjw4Q5jYefgjz9H2ijt8ZBh34NtwmwLQ5gz2vEoB5-PscCiCy-OOx9w484ZwtyjdNd6DYbt5FRCYiHNTtlX44CLUUYEi5qPBajsJvdOV4OcToxD9X41StbU0gkkjKCManU-Uv5Qst2-9F2VyMAKkpBt3xzJVFvqAmaSETwBSwe19MCncOLVC5vhf329BK8LuwbBWEFZx4w0xvemhQYAPTCIrgNVMaYYLC3V1nttyclp9Q9qwZiXrTYM"/>
+</div>
+</div>
+</section>
+<!-- Right: Sticky Purchase Panel -->
+<aside class="lg:w-2/5 lg:sticky lg:top-[120px] lg:h-[calc(100vh-120px)] p-margin-edge flex flex-col justify-center">
+<div class="max-w-md mx-auto space-y-12">
+<header class="space-y-4">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-[0.2em]">New Collection — Aurora</span>
+<h1 class="font-display-lg text-display-lg text-on-background">Solstice Eternal Bloom Necklace</h1>
+<p class="font-body-lg text-body-lg text-stone-400">Hand-sculpted in 18k Champagne Gold with responsibly sourced 12-carat D-color diamonds.</p>
+</header>
+<div class="space-y-8">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<span class="font-label-sm text-label-sm text-stone-500 uppercase">Reference</span>
+<span class="font-body-md text-body-md text-on-surface">QJ-SOL-2024-01</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<span class="font-label-sm text-label-sm text-stone-500 uppercase">Material</span>
+<span class="font-body-md text-body-md text-on-surface">Champagne Gold</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant pb-4 text-2xl font-serif">
+<span class="font-label-sm text-label-sm text-stone-500 uppercase">Price</span>
+<span class="text-primary-fixed-dim">$142,000</span>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full py-6 border border-primary text-on-background font-label-sm text-label-sm uppercase tracking-[0.2em] hover:bg-gradient-to-r hover:from-primary/20 hover:to-primary/5 transition-all duration-500 active:scale-[0.98]">
+                            Add to Selection
+                        </button>
+<button class="w-full py-6 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-[0.2em] hover:brightness-110 transition-all duration-300 active:scale-[0.98]">
+                            Request Bespoke Viewing
+                        </button>
+</div>
+<p class="font-body-md text-body-md text-stone-500 text-center italic">Complimentary secure shipping and personal white-glove delivery available.</p>
+</div>
+</aside>
+</div>
+<!-- The Story Section -->
+<section class="py-section-gap px-margin-edge bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="space-y-12">
+<h2 class="font-display-lg text-display-lg border-l-4 border-primary pl-8">The Eternal Story</h2>
+<div class="space-y-8 font-body-lg text-body-lg text-stone-400 leading-relaxed">
+<p>The Aurora Solstice collection is an exploration of light at its most ephemeral. Inspired by the fleeting moment of dawn in the Arctic, each piece is designed to capture and fracture light in a way that mimics the movement of the northern lights.</p>
+<p>For three years, our master gemologists searched for diamonds of such purity that they could hold the "cold fire" required for this specific setting. The result is a masterpiece of technical brilliance and artistic soul.</p>
+</div>
+<div class="flex gap-12 pt-8">
+<div class="text-center">
+<p class="text-display-lg text-primary font-serif">180</p>
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-stone-500">Hours of Craft</p>
+</div>
+<div class="text-center">
+<p class="text-display-lg text-primary font-serif">12.4</p>
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-stone-500">Total Carats</p>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+<img class="w-full aspect-[4/5] object-cover border border-amber-200/20 shadow-2xl relative z-10" data-alt="A master craftsman's hands working with precision tools on a gold jewelry setting in a dark, atmospheric workshop. Dust particles are caught in a single beam of golden light, creating a cinematic, artisanal mood. The setting reflects the 'Quiet Opulence' brand identity with its focus on heritage, precision, and high-end materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3iK7gQt0triLz47KEnTBf59v9y3pLM_QXc_lm0QCMloZ1ZUH9mBmSLIkLZa3eRJqb_fb9G3Ie1dAIOYsJv0qv1t_AeQRMvfgf6QadrAzS_tqkqVin4Rmo5DWSApHDZ8BEAeUaaEaF0v9p6IzEILr-tPdxS9fOrIQN286dJdtLR6v_uGmtSrkrYLA6NNyKWsHngSQcrK1FIhUW_BTMBMR0ySxcqR-OLQ_vBMcqpIUVxxhWFSnZ-BftH8NbA2JvmS8WJDbZ5gPzA29c"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Craftsmanship / Bento Grid -->
+<section class="py-section-gap px-margin-edge">
+<div class="max-w-7xl mx-auto space-y-16">
+<div class="text-center max-w-2xl mx-auto space-y-4">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Maîtrise d'Art</span>
+<h3 class="font-display-lg text-display-lg">The Art of the Maison</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto md:h-[800px]">
+<div class="md:col-span-8 relative overflow-hidden bg-surface-container border border-amber-200/10 group">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000" data-alt="An editorial wide shot of an array of raw diamonds and gold shavings on a dark graphite surface. The composition is asymmetrical and balanced, with soft ambient shadows and glass-like reflections. The color palette is dominated by neutral blacks, greys, and sparks of champagne gold, following the brand's 'Quiet Opulence' aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUEMDy78DuUrh9Uc3f-pEbJNjGa8CyT1uuVqUw7ob6pgjOen2q611tTPvKiHYIktm2fncMhLJ2fA-1SvwZqjcj8I3n74m5AwIjHxuACpYxjgaxACldn1hbbt7eba10ZPoMnxtJKHEm48lwdC-5rrRhgNfeuMYR9b8r57eK0VBzPxnvAZw6bd1MObps-ZNhiDtAWjKCLjmlJBjRCfB-NLBuSA-e849EbmGoJbpGus5sKQxN303i-fBxtEIekCwn8yK6WuYzDk-G-Odp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-12">
+<h4 class="font-headline-md text-headline-md mb-4">Sourcing Excellence</h4>
+<p class="font-body-md text-body-md text-stone-300 max-w-md">Every stone is conflict-free and hand-selected for its unique personality and internal brilliance.</p>
+</div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-8">
+<div class="h-1/2 relative bg-surface-container border border-amber-200/10 p-8 flex flex-col justify-center">
+<span class="material-symbols-outlined text-primary mb-6 text-4xl">diamond</span>
+<h4 class="font-headline-md text-headline-md mb-2">Signature Cut</h4>
+<p class="font-body-md text-body-md text-stone-400">Our patented 'Quietsy-Cut' increases light return by 15% through precision geometry.</p>
+</div>
+<div class="h-1/2 relative bg-surface-container border border-amber-200/10 p-8 flex flex-col justify-center">
+<span class="material-symbols-outlined text-primary mb-6 text-4xl">verified</span>
+<h4 class="font-headline-md text-headline-md mb-2">Heritage Proof</h4>
+<p class="font-body-md text-body-md text-stone-400">Individually numbered and laser-etched with the Maison's seal of authenticity.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Material & Care Details -->
+<section class="py-section-gap px-margin-edge bg-stone-900/50">
+<div class="max-w-4xl mx-auto">
+<div class="space-y-4 mb-16 text-center">
+<h3 class="font-display-lg text-display-lg">Technical Specifications</h3>
+</div>
+<div class="divide-y divide-outline-variant">
+<details class="group py-8" open="">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-md text-headline-md">Materials &amp; Composition</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-8 grid grid-cols-1 md:grid-cols-2 gap-12 text-stone-400 font-body-md">
+<ul class="space-y-4">
+<li class="flex justify-between border-b border-outline-variant/30 pb-2"><span>Metal</span><span class="text-on-surface">18k Champagne Gold</span></li>
+<li class="flex justify-between border-b border-outline-variant/30 pb-2"><span>Gold Weight</span><span class="text-on-surface">42.5g</span></li>
+</ul>
+<ul class="space-y-4">
+<li class="flex justify-between border-b border-outline-variant/30 pb-2"><span>Primary Stone</span><span class="text-on-surface">D-Color IF Diamond</span></li>
+<li class="flex justify-between border-b border-outline-variant/30 pb-2"><span>Setting Style</span><span class="text-on-surface">Invisible Micro-Prong</span></li>
+</ul>
+</div>
+</details>
+<details class="group py-8">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-md text-headline-md">Care &amp; Preservation</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-8 text-stone-400 font-body-lg leading-relaxed max-w-2xl">
+                            To preserve the eternal luster of your Quietsy piece, avoid contact with perfumes and harsh chemicals. Store individually in the provided silk-lined box to prevent surface scratches. We recommend an annual professional inspection at any of our Maison boutiques.
+                        </div>
+</details>
+<details class="group py-8">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-md text-headline-md">Shipping &amp; Returns</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-8 text-stone-400 font-body-lg leading-relaxed max-w-2xl">
+                            Due to the exclusive nature of our Aurora pieces, shipping is handled by our specialized logistics team. Global delivery is insured and tracked. Returns are accepted within 14 days of delivery provided the security seal remains intact.
+                        </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Related Products -->
+<section class="py-section-gap px-margin-edge">
+<div class="max-w-7xl mx-auto space-y-16">
+<div class="flex justify-between items-end">
+<h3 class="font-display-lg text-display-lg">The Complete Ensemble</h3>
+<a class="font-label-sm text-label-sm text-primary uppercase border-b border-primary/30 pb-1" href="#">V
